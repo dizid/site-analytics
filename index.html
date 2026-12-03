@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Google tag (gtag.js), GA4 property StatPilot (T-0704). Same snippet in public/*.html
+         and scripts/build-blog.mjs. The inline part stays on one line so every page has the
+         same CSP hash in netlify.toml (scripts/csp-hash.mjs checks it). -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TBRRSSBEWV"></script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TBRRSSBEWV');</script>
+
     <!-- Primary SEO -->
     <title>StatPilot — All Your GA4 Properties, One Dashboard</title>
     <meta name="description" content="See every Google Analytics property on one dashboard. Sign in with Google, auto-discover all your GA4 properties. Sessions, users, bounce rate, trends — at a glance. Free for up to 3 properties." />
