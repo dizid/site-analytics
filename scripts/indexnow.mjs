@@ -11,7 +11,7 @@
  * public/<KEY>.txt from the site, so the script first checks that file is live
  * (i.e. the deploy carrying it has gone out). Same setup as firehorse.info, wuxingzodiac.me and dizid.com.
  */
-const HOST = 'statpilot.mom'
+const HOST = 'statpilot.dizid.com'
 const KEY = '87ccd8ce9a2249fa84889e943460b3c0'
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`
 const BATCH_SIZE = 10_000 // IndexNow's maximum per request

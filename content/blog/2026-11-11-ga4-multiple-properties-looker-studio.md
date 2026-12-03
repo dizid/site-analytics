@@ -124,4 +124,4 @@ If what you really want is a list of all your sites with their numbers, a purpos
 - [Extract data for faster performance](https://docs.cloud.google.com/data-studio/extract-data-for-faster-performance)
 - [Data API limits and quotas (GA4)](https://developers.google.com/analytics/devguides/reporting/data/v1/quotas)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)

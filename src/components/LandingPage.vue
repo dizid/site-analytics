@@ -235,6 +235,24 @@ const plans = [
     </section>
 
     <!-- =====================================================================
+         WHAT IS STATPILOT — a plain answer people and AI search engines can
+         quote (GEO, T-0687). Keep it factual: no monthly plans (T-0375).
+         ===================================================================== -->
+    <section class="px-4 pt-4" aria-labelledby="what-is-heading">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 id="what-is-heading" class="text-xl font-bold text-text-primary sm:text-2xl">
+          What is StatPilot?
+        </h2>
+        <p class="mt-3 leading-relaxed text-text-secondary">
+          StatPilot (statpilot.dizid.com) is a Google Analytics 4 dashboard for people who run several websites.
+          You sign in with Google once; it finds every GA4 property your Google account can access and shows
+          sessions, users, bounce rate and trends for all of them on one screen, with no per-site setup.
+          It only reads your GA4 data (read-only access) and is free for up to 3 properties.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
          FEATURES SECTION
          ===================================================================== -->
     <section class="px-4 py-20 sm:py-24" aria-labelledby="features-heading">
