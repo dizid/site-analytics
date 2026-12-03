@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://statpilot.mom/sitemap.xml
+Sitemap: https://statpilot.dizid.com/sitemap.xml
