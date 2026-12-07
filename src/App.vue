@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, watch } from 'vue'
+import type { PropertyResult } from './types/analytics'
 import { useAuth } from './composables/useAuth'
 import { useAnalyticsData } from './composables/useAnalyticsData'
 import LandingPage from './components/LandingPage.vue'
@@ -78,6 +79,61 @@ watch(() => !!selectedProperty.value, async (isOpen) => {
       ?.focus({ preventScroll: true })
   }
 })
+
+// ---------------------------------------------------------------------------
+// Phone Back button in a property's detail (T-0636 round 8, Dec 7 2026)
+// ---------------------------------------------------------------------------
+// The detail isn't a page of its own (no router), so the phone's Back button (or the
+// browser's) left StatPilot from there, back to Google's sign-in or the site before.
+// Opening a property from the list now adds one history step (same URL, the property
+// id in history.state): Back takes it off and shows the list (the watcher above puts
+// the list back where it was), Forward opens the property again. The in-page back
+// buttons go through history.back(), so steps never pile up. A date-range switch in
+// the detail re-selects through selectProperty directly: no new step.
+const DETAIL_STATE_KEY = 'statpilotDetail'
+
+/** The property id stored in the current history step, if it is a detail step. */
+function detailIdInHistory(): string | null {
+  const id = (history.state as Record<string, unknown> | null)?.[DETAIL_STATE_KEY]
+  return typeof id === 'string' ? id : null
+}
+
+/** A card or table row was clicked: show its detail and add the history step
+ *  (once: a fast double tap must not add two steps for one detail). */
+function openProperty(property: PropertyResult): void {
+  selectProperty(property)
+  if (detailIdInHistory() !== property.propertyId) {
+    history.pushState({ [DETAIL_STATE_KEY]: property.propertyId }, '')
+  }
+}
+
+/** The in-page back / home buttons: take our history step off if it is there. */
+function closeProperty(): void {
+  if (selectedProperty.value && detailIdInHistory() === selectedProperty.value.propertyId) {
+    history.back() // onPopState below hides the detail
+  } else {
+    deselectProperty()
+  }
+}
+
+function onPopState(): void {
+  if (!isAuthenticated.value) return
+  const id = detailIdInHistory()
+  if (selectedProperty.value && selectedProperty.value.propertyId !== id) {
+    deselectProperty()
+  } else if (!selectedProperty.value && id) {
+    const property = sortedProperties.value.find((p) => p.propertyId === id && p.metrics)
+    if (property) selectProperty(property)
+  }
+}
+
+onMounted(() => {
+  // A reload on a detail step shows the list: drop the old id, or a later Back to this
+  // step would count as "still on that property" and do nothing.
+  if (detailIdInHistory()) history.replaceState(null, '')
+  window.addEventListener('popstate', onPopState)
+})
+onUnmounted(() => window.removeEventListener('popstate', onPopState))
 </script>
 
 <template>
@@ -106,7 +162,7 @@ watch(() => !!selectedProperty.value, async (isOpen) => {
       @refresh="refresh"
       @toggle-view="setViewMode(viewMode === 'cards' ? 'table' : 'cards')"
       @logout="logout"
-      @home="deselectProperty"
+      @home="closeProperty"
     />
 
     <main class="mx-auto max-w-7xl px-5 py-6 sm:px-6">
@@ -131,7 +187,7 @@ watch(() => !!selectedProperty.value, async (isOpen) => {
         :error="detailError"
         :overview-loading="isLoading"
         :show-source="showSource"
-        @back="deselectProperty"
+        @back="closeProperty"
         @retry="retryDetail"
       />
 
@@ -193,7 +249,7 @@ watch(() => !!selectedProperty.value, async (isOpen) => {
             :property="property"
             :index="i"
             :show-source="showSource"
-            @select="selectProperty"
+            @select="openProperty"
           />
         </div>
 
@@ -205,7 +261,7 @@ watch(() => !!selectedProperty.value, async (isOpen) => {
           :sort-direction="sortDirection"
           :show-source="showSource"
           @sort="setSortColumn"
-          @select="selectProperty"
+          @select="openProperty"
         />
       </template>
     </main>
