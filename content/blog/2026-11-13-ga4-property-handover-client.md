@@ -98,7 +98,7 @@ If you are the new agency, ask the client for access to their account, not for a
 
 ## If you look after many client sites
 
-A clean handover doesn't have to cost you the overview. If the client keeps you on as a Viewer, the property still shows up in tools that read every property your Google account can access. [StatPilot](https://statpilot.mom) works that way: it lists the GA4 properties your Google account can read, from any account, on one screen, so client properties in client-owned accounts sit next to your own sites. When a client removes your access, that site simply drops off your list.
+A clean handover doesn't have to cost you the overview. If the client keeps you on as a Viewer, the property still shows up in tools that read every property your Google account can access. [StatPilot](https://statpilot.dizid.com) works that way: it lists the GA4 properties your Google account can read, from any account, on one screen, so client properties in client-owned accounts sit next to your own sites. When a client removes your access, that site simply drops off your list.
 
 ## Checklist
 
@@ -119,4 +119,4 @@ A clean handover doesn't have to cost you the overview. If the client keeps you 
 - [Add, edit, and delete Analytics users and user groups](https://support.google.com/analytics/answer/9305788) (Analytics Help)
 - [View the history of account/property changes](https://support.google.com/analytics/answer/9305465) (Analytics Help)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)

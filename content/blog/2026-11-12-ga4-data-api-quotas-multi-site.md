@@ -125,4 +125,4 @@ Data Studio (formerly Looker Studio) reports on GA4 data are subject to the same
 - [Troubleshoot errors in Data Studio](https://docs.cloud.google.com/data-studio/troubleshooting-guide) (Data Studio docs)
 - [Welcome to Data Studio](https://docs.cloud.google.com/data-studio/welcome) (Google Cloud Documentation)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)

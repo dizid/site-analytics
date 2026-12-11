@@ -25,6 +25,47 @@
     # endpoints in connect-src (img-src already allows any https image).
     Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-I0KIaDYhsCw7BDxk0Ah1iYxLkXUOjyDOwr/Hqxb19DI=' 'sha256-lQHyo0WWlKPr7M3eX51sK/Y0tn+kNAbTopBGU9+WKwI=' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /api/csp-report"
 
+# Host move (T-0687, Dec 3 2026): https://statpilot.dizid.com is the canonical host.
+# The old paid domain (with and without www, http and https) and the Netlify subdomain
+# 301 to the same path there. These stay first so they win over every rule below,
+# incl. /api/* and the 404 catch-all. Never add statpilot.dizid.com itself here (loop).
+# Deploy previews and branch deploys (<name>--ga-analytics-app.netlify.app) don't match.
+[[redirects]]
+  from = "https://statpilot.mom/*"
+  to = "https://statpilot.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://statpilot.mom/*"
+  to = "https://statpilot.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.statpilot.mom/*"
+  to = "https://statpilot.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.statpilot.mom/*"
+  to = "https://statpilot.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ga-analytics-app.netlify.app/*"
+  to = "https://statpilot.dizid.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://ga-analytics-app.netlify.app/*"
+  to = "https://statpilot.dizid.com/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/api/oauth/authorize"
   to = "/.netlify/functions/oauth-authorize"

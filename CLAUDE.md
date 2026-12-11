@@ -87,7 +87,7 @@ Do NOT add Vite proxy for `/api` routes — the plugin handles this.
 GOOGLE_CLIENT_ID      # Google OAuth 2.0 client ID
 GOOGLE_CLIENT_SECRET  # Google OAuth 2.0 client secret
 JWT_SECRET            # Random 64-char hex string (openssl rand -hex 32)
-SITE_URL              # Base URL, no trailing slash (e.g. https://statpilot.mom)
+SITE_URL              # Base URL, no trailing slash (e.g. https://statpilot.dizid.com)
 ALLOWED_EMAILS        # Comma-separated email allowlist (empty = allow all authenticated users)
 
 # Optional — Cloudflare Web Analytics (server-side only, never in the client bundle)
@@ -164,15 +164,16 @@ Unset token/account ID → dashboard is exactly GA4-only, plus a one-line hint f
 - OAuth consent screen: External, Testing mode — test user `glaswerk@gmail.com` must stay listed under Audience
 - Required APIs: Google Analytics Data API, Google Analytics Admin API (enabled on `statpilot-mom-ga4`, not the old project)
 - OAuth scopes: openid, email, profile, analytics.readonly
-- Authorized redirect URIs:
-  - `https://statpilot.mom/api/oauth/callback`
+- Authorized redirect URIs (the callback is built from the request's own host, so every host users sign in on needs one):
+  - `https://statpilot.dizid.com/api/oauth/callback` (canonical host since T-0687; must be listed before the host move goes live)
+  - `https://statpilot.mom/api/oauth/callback` (old domain; keep until it lapses)
   - `http://localhost:5173/api/oauth/callback`
 
 **History:** the original project (`fluid-b6251`, #215702319746) was permanently deleted by Google — confirmed via Cloud Resource Manager API, not just the OAuth client. Its OAuth client was also auto-deleted for 6 months of inactivity before that (Google deletes inactive OAuth clients after 6 months; see the warning banner on any client's detail page in Google Auth Platform). Migrated to `statpilot-mom-ga4` on 2026-08-15 using a pre-existing client there. Credentials for `statpilot-mom-ga4` are in the gitignored `dev.md`.
 
 ## Deployment
 
-- Production URL: `https://statpilot.mom`
+- Production URL: `https://statpilot.dizid.com` (canonical since T-0687, Dec 3 2026: canonical/og/sitemap/robots/llms.txt/JSON-LD/blog links). The old paid domain `statpilot.mom` (+ www, http) and `ga-analytics-app.netlify.app` 301 to it via host rules at the top of `netlify.toml`; never add statpilot.dizid.com there (loop). The old domain stays registered until it lapses.
 - Netlify site: `ga-analytics-app` (ID: `2290a935-eef6-4cee-8611-eaed351f9ffa`)
 - GitHub repo: `https://github.com/dizid/site-analytics.git`
 - **IndexNow** (since 2026-11-11, T-0371): key file `public/87ccd8ce9a2249fa84889e943460b3c0.txt` (public by design). After a production deploy that adds or changes pages: `npm run indexnow -- /blog/<slug>` (only those pages) or `npm run indexnow` (every URL in the live sitemap). It refuses to submit until the key file is live.
