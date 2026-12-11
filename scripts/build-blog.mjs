@@ -136,6 +136,9 @@ function postTemplate(meta, htmlContent, relatedHtml = '') {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js), same snippet as index.html (T-0704) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TBRRSSBEWV"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TBRRSSBEWV');</script>
   <title>${title}</title>
   <meta name="description" content="${description}" />
   <link rel="canonical" href="${canonical}" />
@@ -466,6 +469,9 @@ function indexTemplate(posts) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js), same snippet as index.html (T-0704) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TBRRSSBEWV"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-TBRRSSBEWV');</script>
   <title>Blog — StatPilot</title>
   <meta name="description" content="${INDEX_DESCRIPTION}" />
   <link rel="canonical" href="${SITE_URL}/blog/" />
