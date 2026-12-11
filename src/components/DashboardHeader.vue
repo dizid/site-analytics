@@ -135,6 +135,15 @@ function handleLogout(): void {
   emit('logout')
 }
 
+// The phone's Back button now closes a property's detail instead of leaving StatPilot
+// (App.vue, T-0636 round 8). Close the menu with it, or it stayed open over the list
+// with focus outside it, where Escape couldn't reach it.
+function closeUserMenuOnBack(): void {
+  showUserMenu.value = false
+}
+onMounted(() => window.addEventListener('popstate', closeUserMenuOnBack))
+onUnmounted(() => window.removeEventListener('popstate', closeUserMenuOnBack))
+
 // ---------------------------------------------------------------------------
 // Date range v-model bridge for DateRangePicker
 // ---------------------------------------------------------------------------
