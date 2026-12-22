@@ -462,14 +462,6 @@ const plans = [
           >
             Terms
           </a>
-          <a
-            href="https://dizid.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="py-1 -my-1 text-xs text-text-muted transition-colors hover:text-text-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded"
-          >
-            Built by Dizid
-          </a>
         </nav>
 
       </div>

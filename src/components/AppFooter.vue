@@ -5,7 +5,7 @@
     <span>
       Powered by
       <a href="https://dizid.com" target="_blank" rel="noopener" class="py-[5px] text-text-secondary hover:text-text-primary transition-colors">
-        Dizid Web Development
+        dizid
       </a>
     </span>
     <span class="mx-2">&middot;</span>
