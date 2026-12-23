@@ -10,7 +10,7 @@ import { marked } from 'marked';
 
 const CONTENT_DIR = 'content/blog';
 const OUTPUT_DIR = 'dist/blog';
-const SITE_URL = 'https://statpilot.mom';
+const SITE_URL = 'https://statpilot.dizid.com';
 
 // Parse YAML-like frontmatter between --- delimiters
 function parseFrontmatter(raw) {

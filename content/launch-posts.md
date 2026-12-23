@@ -22,7 +22,7 @@ Dashboard shows sessions, users, pageviews, bounce rate, and a trend sparkline p
 
 Pricing: free for 3 properties, $19/month for 15, $49/month for unlimited.
 
-Live at: https://statpilot.mom
+Live at: https://statpilot.dizid.com
 
 Looking for beta testers, particularly anyone managing 10+ properties. Happy to add any metrics you need. What would make this actually useful for your workflow?
 
@@ -46,7 +46,7 @@ Stack: Vue 3 + TypeScript, Vite 7, Tailwind CSS 4, Netlify Functions (.mts), GA4
 
 Free for 3 properties. $19/month for 15. $49/month for unlimited.
 
-https://statpilot.mom
+https://statpilot.dizid.com
 
 Happy to answer questions about the GA4 API side — there are some non-obvious quirks with the service account auth flow worth documenting.
 
@@ -66,7 +66,7 @@ The thing I am most proud of is the zero-setup experience. Every other multi-pro
 
 It is live now. Free for up to 3 properties, $19/month after that.
 
-https://statpilot.mom
+https://statpilot.dizid.com
 
 Would genuinely love feedback from anyone else managing a portfolio of sites. What metrics are you checking every day that are not on here?
 
@@ -98,7 +98,7 @@ I built it on Vue 3, Netlify Functions, and the GA4 REST API (deliberately not t
 
 If you manage multiple websites and have five minutes, I would genuinely appreciate your feedback on what is missing or what could be better.
 
-https://statpilot.mom
+https://statpilot.dizid.com
 
 ---
 
@@ -121,7 +121,7 @@ StatPilot: sign in with Google, see all your GA4 properties on one dashboard.
 
 Sessions. Users. Pageviews. Bounce rate. Sparkline trends. All sites, one screen.
 
-statpilot.mom
+statpilot.dizid.com
 <!-- 222 chars -->
 
 ---
@@ -183,5 +183,5 @@ Free for up to 3 properties. No credit card. Just sign in with Google.
 
 If you run multiple websites, it takes about 10 seconds to see if this is useful for you.
 
-statpilot.mom
+statpilot.dizid.com
 <!-- 219 chars -->

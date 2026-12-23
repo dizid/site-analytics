@@ -1,85 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://statpilot.mom/</loc>
+    <loc>https://statpilot.dizid.com/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/</loc>
+    <loc>https://statpilot.dizid.com/blog/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-cross-domain-vs-separate-properties/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-cross-domain-vs-separate-properties/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-data-retention-settings/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-data-retention-settings/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-exclude-internal-traffic-check/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-exclude-internal-traffic-check/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-property-handover-client/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-property-handover-client/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/compare-traffic-across-sites-ga4/</loc>
+    <loc>https://statpilot.dizid.com/blog/compare-traffic-across-sites-ga4/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-numbers-differ-thresholds-other-row/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-numbers-differ-thresholds-other-row/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-traffic-drop-find-the-cause/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-traffic-drop-find-the-cause/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-data-api-quotas-multi-site/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-data-api-quotas-multi-site/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-property-not-showing-access/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-property-not-showing-access/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-roll-up-properties-without-360/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-roll-up-properties-without-360/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-multiple-properties-looker-studio/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-multiple-properties-looker-studio/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://statpilot.mom/blog/ga4-multi-property-dashboard-comparison-2026/</loc>
+    <loc>https://statpilot.dizid.com/blog/ga4-multi-property-dashboard-comparison-2026/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -117,4 +117,4 @@ StatPilot reads your GA4 properties with the read-only scope. It shows the numbe
 - [Filter out developer traffic](https://support.google.com/analytics/answer/13296662) (Analytics Help)
 - [Data filters](https://support.google.com/analytics/answer/13296761) (Analytics Help)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)

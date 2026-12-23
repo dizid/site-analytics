@@ -123,4 +123,4 @@ For one property only, use **Property access management** under Property. You ne
 - [Property ID](https://developers.google.com/analytics/devguides/reporting/data/v1/property-id) (Google Analytics Data API)
 - [Data Studio: Connect to Google Analytics](https://docs.cloud.google.com/data-studio/connect-to-google-analytics)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)

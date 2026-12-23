@@ -96,4 +96,4 @@ Compare each site with its own past first, then compare sites on rates. Seeing a
 - [API Dimensions & Metrics](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) (Google Analytics Data API)
 - [DateRange](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/DateRange) (Google Analytics Data API)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)

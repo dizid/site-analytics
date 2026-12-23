@@ -93,7 +93,7 @@ Google also says a small drop in average position, say from 2 to 4, often needs 
 
 A drop on one site and a drop on all of them at once are different problems. If every property falls on the same day, look for something they share: a template or plugin you update everywhere, a consent banner rolled out to all clients, the same tag manager container, or a Google update that hits the whole niche. If only one site drops, the cause is on that site.
 
-That comparison is slow if you open each property in GA4 one by one. [StatPilot](https://statpilot.mom) shows all GA4 properties your Google account can access on one screen, each with its change against the previous period, so a shared drop stands out at a glance. If a property is missing from your list, read [GA4 property not showing? How to check and fix access](/blog/ga4-property-not-showing-access/).
+That comparison is slow if you open each property in GA4 one by one. [StatPilot](https://statpilot.dizid.com) shows all GA4 properties your Google account can access on one screen, each with its change against the previous period, so a shared drop stands out at a glance. If a property is missing from your list, read [GA4 property not showing? How to check and fix access](/blog/ga4-property-not-showing-access/).
 
 ## Checklist
 
@@ -123,4 +123,4 @@ That comparison is slow if you open each property in GA4 one by one. [StatPilot]
 - [Data anomalies in Search Console](https://support.google.com/webmasters/answer/6211453) (Search Console Help)
 - [Google Search Status Dashboard: ranking updates](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.dizid.com](https://statpilot.dizid.com)
