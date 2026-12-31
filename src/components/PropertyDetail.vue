@@ -114,9 +114,10 @@ function getDevicePercentage(sessions: number): number {
               :href="property.websiteUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="min-w-0 text-lg font-semibold text-text-primary hover:text-text-primary transition-colors truncate flex items-center gap-1.5 group"
+              class="min-w-0 text-lg font-semibold text-text-primary hover:text-text-primary transition-colors flex items-center gap-1.5 group"
             >
-              {{ property.displayName }}
+              <!-- truncate needs its own box: on the flex link the name was cut mid-letter -->
+              <span class="truncate">{{ property.displayName }}</span>
               <svg class="w-3.5 h-3.5 text-text-muted group-hover:text-text-secondary flex-shrink-0 transition-colors" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M6 3.5h-2.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
                 <path d="M10 2.5h3.5v3.5M14 2l-5.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
