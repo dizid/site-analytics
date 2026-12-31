@@ -19,6 +19,8 @@ import type {
 import { JSON_HEADERS, validateSession } from './lib/auth.js'
 import { accessTokenOrResponse } from './lib/google-access.js'
 import { GoogleApiError, googleApiErrorFrom, isTokenRejected, QUOTA_MESSAGE } from './lib/google-error.js'
+import { applyFreeLimit, buildUpgradeUrl, paymentsEnabled } from './lib/plan.js'
+import { getTier, saveFreeSet } from './lib/entitlements.js'
 import {
   parseDaysParam,
   buildOverviewRequests,
@@ -253,6 +255,37 @@ function notLoadedInTime(propertyId: string, displayName: string): PropertyResul
 }
 
 // ---------------------------------------------------------------------------
+// Free vs paid
+// ---------------------------------------------------------------------------
+
+/**
+ * Until a Payment Link is configured (STRIPE_PAYMENT_LINK_URL) everyone gets
+ * every site and no plan info. After that, free accounts get their busiest
+ * sites in full and the rest by name only; the detail endpoint reads the
+ * saved free set.
+ */
+async function applyPlan(
+  userId: string,
+  email: string,
+  results: PropertyResult[],
+  days: DateRange,
+): Promise<Pick<ReportResponse, 'properties' | 'plan'>> {
+  const paymentLinkUrl = process.env.STRIPE_PAYMENT_LINK_URL
+  if (!paymentsEnabled(paymentLinkUrl)) return { properties: results }
+
+  if (await getTier(userId, email) === 'pro') {
+    return { properties: results, plan: { tier: 'pro', lockedProperties: [], upgradeUrl: null } }
+  }
+
+  const { visible, locked } = applyFreeLimit(results)
+  await saveFreeSet(userId, days, visible.map((p) => p.propertyId))
+  return {
+    properties: visible,
+    plan: { tier: 'free', lockedProperties: locked, upgradeUrl: buildUpgradeUrl(paymentLinkUrl, userId) },
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Main handler
 // ---------------------------------------------------------------------------
 
@@ -371,7 +404,7 @@ export default async (request: Request, _context: Context): Promise<Response> =>
     const report: ReportResponse = {
       generatedAt: new Date().toISOString(),
       dateRange:   days,
-      properties:  results,
+      ...(await applyPlan(session.sub, session.email, results, days)),
     }
 
     return new Response(
