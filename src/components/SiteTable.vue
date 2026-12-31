@@ -37,16 +37,16 @@ function getTrendData(property: PropertyResult): number[] {
       v-for="property in properties"
       :key="property.propertyId"
       :class="[
-        'flex items-center justify-between py-3 px-4 border-b border-border last:border-b-0 transition-colors',
+        'flex justify-between py-3 px-4 border-b border-border last:border-b-0 transition-colors',
         'has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-inset has-[button:focus-visible]:ring-accent',
         property.metrics
-          ? 'hover:bg-white/[0.02] cursor-pointer'
-          : 'opacity-60',
+          ? 'items-center hover:bg-white/[0.02] cursor-pointer'
+          : 'flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:gap-3 opacity-60',
       ]"
       :data-property-id="property.propertyId"
       @click="property.metrics && emit('select', property)"
     >
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-3 min-w-0 max-w-full">
         <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
           <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
@@ -75,7 +75,9 @@ function getTrendData(property: PropertyResult): number[] {
 
       <!-- Error state -->
       <template v-if="property.error || !property.metrics">
-        <p class="text-xs text-danger shrink-0 ml-3">
+        <!-- Under the name on phones: beside it, a long message left no room for the
+             name and ran off both edges of the row -->
+        <p class="text-xs text-danger min-w-0 max-w-full wrap-break-word pl-11 sm:pl-0 sm:text-right">
           {{ property.error ?? 'Failed to load' }}
         </p>
       </template>
