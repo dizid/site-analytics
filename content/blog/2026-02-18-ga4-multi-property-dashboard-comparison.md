@@ -85,7 +85,7 @@ StatPilot takes a different approach. Instead of connecting properties one by on
 
 The dashboard shows sessions, users, pageviews, and bounce rate for each property, with a sparkline trend line so you can see at a glance whether a site is growing or declining. The whole thing is dark mode, designed for quick scanning, and works well on mobile.
 
-**Pricing:** free for up to 3 properties. StatPilot is in early access: sign-in is open to invited testers for now, and paid plans for more properties are not on sale yet.
+**Pricing:** free for your 3 busiest properties. A one-time payment of $19 covers all of them, with no subscription. StatPilot is in early access: sign-in is open to invited testers for now.
 
 **What is actually different:** The auto-discovery eliminates the overhead that makes the other tools annoying to set up and maintain. When you launch a new website and give your Google account access to its GA4 property, it appears on your StatPilot dashboard at the next data refresh. You do not add it by hand.
 
@@ -107,7 +107,7 @@ The trade-off: StatPilot only does GA4. It does not pull from Google Ads, Facebo
 | Databox | $79/mo (Agency) · $399/mo (Business) | 20 / 30 data sources | Yes | No | Agencies / business teams |
 | DashThis | $44/mo | 3 dashboards | Yes | No | Freelancers / agencies |
 | Looker Studio | Free | Any (5 per blend) | Yes | No | Do-it-yourself reports |
-| StatPilot | Free (early access, by invite) | 3 | No | Yes | Developers / founders |
+| StatPilot | Free / $19 once (early access, by invite) | 3 / unlimited | No | Yes | Developers / founders |
 
 Prices: billed annually, from each vendor's pricing page on November 20, 2026.
 
@@ -121,10 +121,10 @@ The right tool depends entirely on what you are actually trying to do.
 
 **If you need GA4 data combined with ad spend and CRM data:** Databox. It takes the most setup, but it is built for cross-channel data.
 
-**If you manage your own portfolio of websites and want to see GA4 data fast:** StatPilot, free while it is in early access. If you would rather build your own free report, Looker Studio does it with more setup.
+**If you manage your own portfolio of websites and want to see GA4 data fast:** StatPilot, with a one-time payment instead of a subscription. If you would rather build your own free report, Looker Studio does it with more setup.
 
 **If you have 3 or fewer properties:** StatPilot is free. Ask for an early-access invite (below).
 
 ---
 
-StatPilot is in early access: sign-in is open to invited testers for now, free for up to 3 properties. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)
+StatPilot is in early access: sign-in is open to invited testers for now. It is free for your 3 busiest properties, and $19 once for all of them. Want an invite? Email [hello@dizid.com](mailto:hello@dizid.com?subject=StatPilot%20early%20access). More about the dashboard: [statpilot.mom](https://statpilot.mom)

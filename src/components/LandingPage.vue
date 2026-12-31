@@ -8,6 +8,7 @@
 import { ref, onMounted } from 'vue'
 import { useAuth } from '../composables/useAuth'
 import { detectInAppBrowser, chromeIntentUrl, type InAppBrowser } from '../lib/in-app-browser'
+import { FREE_PROPERTY_LIMIT, PRO_PRICE_LABEL, REFUND_DAYS } from '../lib/pricing'
 
 const { login, error } = useAuth()
 
@@ -58,53 +59,42 @@ const features = [
 // footnote below the table in step. (The old "setup time" and "Google sign-in" rows were
 // guesses; Databox does offer Google sign-in, so they were removed in T-0636.)
 const competitors = [
-  { name: 'StatPilot', price: 'Free (early access)', autoDiscovers: true, highlight: true },
+  { name: 'StatPilot', price: `Free / ${PRO_PRICE_LABEL} once`, autoDiscovers: true, highlight: true },
   { name: 'AgencyAnalytics', price: '$20/client/mo', autoDiscovers: false, highlight: false },
   { name: 'Databox', price: '$79/mo', autoDiscovers: false, highlight: false },
   { name: 'DashThis', price: '$44/mo', autoDiscovers: false, highlight: false },
 ]
 
-// Pricing tiers
+// Pricing: free for the busiest sites, one payment for all of them (no subscription).
+// Paying happens inside the dashboard after sign-in, so both buttons sign in.
 const plans = [
   {
-    name: 'Solo',
-    price: 'Free',
+    name: 'Free',
+    price: '$0',
     period: '',
     badge: null,
     features: [
-      'Up to 3 GA4 properties',
-      '7-day date range',
-      '6-hour data refresh',
+      `Your ${FREE_PROPERTY_LIMIT} busiest GA4 properties`,
+      '7, 30 and 90-day ranges',
+      'Change vs the previous period',
+      'Top pages, devices, countries per site',
     ],
-    cta: 'Start Free',
+    cta: 'Start free',
     highlighted: false,
   },
   {
-    name: 'Builder',
-    price: '$19',
-    period: '/mo',
-    badge: 'Most Popular',
+    name: 'All sites',
+    price: PRO_PRICE_LABEL,
+    period: 'once',
+    badge: 'Pay once',
     features: [
-      'Up to 15 GA4 properties',
-      '7d / 30d / 90d ranges',
-      '1-hour data refresh',
+      'Every GA4 property you have access to',
+      'Everything in Free',
+      'No subscription, ever',
+      `${REFUND_DAYS}-day refund, no questions`,
     ],
-    cta: 'Start Free',
+    cta: 'Start free, upgrade inside',
     highlighted: true,
-  },
-  {
-    name: 'Studio',
-    price: '$49',
-    period: '/mo',
-    badge: null,
-    features: [
-      'Unlimited GA4 properties',
-      'All date ranges',
-      '15-minute data refresh',
-      'Priority support',
-    ],
-    cta: 'Start Free',
-    highlighted: false,
   },
 ]
 </script>
@@ -217,7 +207,7 @@ const plans = [
 
         <!-- Trust note below CTA -->
         <p class="mt-3 text-xs text-text-muted">
-          Free for up to 3 properties. No credit card required.
+          Free for your {{ FREE_PROPERTY_LIMIT }} busiest sites. All your sites: {{ PRO_PRICE_LABEL }} once, no subscription.
         </p>
 
         <!-- Early-access notice: Google sign-in is in OAuth "Testing" mode (GOOGLE.md),
@@ -237,7 +227,7 @@ const plans = [
     <!-- =====================================================================
          FEATURES SECTION
          ===================================================================== -->
-    <section class="px-4 py-20 sm:py-24" aria-labelledby="features-heading">
+    <section id="features" class="scroll-mt-16 px-4 py-20 sm:py-24" aria-labelledby="features-heading">
       <div class="mx-auto max-w-6xl">
 
         <div class="mb-12 text-center">
@@ -346,20 +336,20 @@ const plans = [
     <!-- =====================================================================
          PRICING SECTION
          ===================================================================== -->
-    <section class="px-4 py-20 sm:py-24" aria-labelledby="pricing-heading">
-      <div class="mx-auto max-w-5xl">
+    <section id="pricing" class="scroll-mt-16 px-4 py-20 sm:py-24" aria-labelledby="pricing-heading">
+      <div class="mx-auto max-w-3xl">
 
         <div class="mb-12 text-center">
           <h2 id="pricing-heading" class="text-2xl font-bold text-text-primary sm:text-3xl">
-            Simple pricing. Start free.
+            Start free. Pay once if you want all your sites.
           </h2>
           <p class="mt-3 text-text-secondary">
-            All plans start with a free trial. No credit card required.
+            No subscription and no credit card to start. One payment covers every site you have in GA4.
           </p>
         </div>
 
-        <!-- 3-column pricing grid: 1 col mobile, 3 col desktop -->
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- 2-column pricing grid: 1 col mobile, 2 cols from sm -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div
             v-for="plan in plans"
             :key="plan.name"
@@ -450,6 +440,12 @@ const plans = [
 
         <!-- py-1 -my-1 on the links: 24 px tap height, footer stays the same height (T-0636) -->
         <nav class="flex gap-5" aria-label="Footer navigation">
+          <a
+            href="/blog/"
+            class="py-1 -my-1 text-xs text-text-muted transition-colors hover:text-text-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded"
+          >
+            Blog
+          </a>
           <a
             href="/privacy"
             class="py-1 -my-1 text-xs text-text-muted transition-colors hover:text-text-secondary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent rounded"
