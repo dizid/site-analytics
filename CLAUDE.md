@@ -125,9 +125,9 @@ Unset token/account ID → dashboard is exactly GA4-only, plus a one-line hint f
 ## Free vs Paid
 
 - Free set = top 3 by sessions in the requested range (failed properties last). Saved to Blobs `free-sets/<sub>/<range>` on each overview call (strong consistency); deleted on logout
-- Upgrade link = Payment Link + `?client_reference_id=<google sub>`. Webhook writes `entitlements/user/<sub>` and `entitlements/email/<email>` (email = fallback when the link was opened without the ID)
+- Upgrade link = Payment Link + `?client_reference_id=<google sub>`. Webhook writes `entitlements/user/<sub>`, or `entitlements/email/<email>` only when the link was opened without the ID
 - After paying, Stripe redirects to `/?upgraded=1` → `confirmUpgrade()` clears the cached reports and refetches until the plan is pro (~20 s max)
-- Grant by hand: `netlify blobs:set entitlements user/<sub> '{"tier":"pro","paidAt":"…","checkoutSessionId":"manual","email":null,"amountTotal":null,"currency":null}'`. Refund = delete `user/<sub>` and `email/<email>`
+- Grant by hand: `netlify blobs:set entitlements user/<sub> '{"tier":"pro","paidAt":"…","checkoutSessionId":"manual","email":null,"amountTotal":null,"currency":null}'`. Refund = delete `user/<sub>` or `email/<email>`, whichever exists
 - The owner (Marc) needs a manual grant before payments are switched on, or his own dashboard shows 3 sites
 
 ## Cloudflare Web Analytics

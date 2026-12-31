@@ -85,7 +85,7 @@ StatPilot takes a different approach. Instead of connecting properties one by on
 
 The dashboard shows sessions, users, pageviews, and bounce rate for each property, with a sparkline trend line so you can see at a glance whether a site is growing or declining. The whole thing is dark mode, designed for quick scanning, and works well on mobile.
 
-**Pricing:** free for your 3 busiest properties. A one-time payment of $19 covers all of them, with no subscription. StatPilot is in early access: sign-in is open to invited testers for now.
+**Pricing:** free for your 3 busiest properties. A one-time payment of $19 covers all your properties, with no subscription. StatPilot is in early access: sign-in is open to invited testers for now.
 
 **What is actually different:** The auto-discovery eliminates the overhead that makes the other tools annoying to set up and maintain. When you launch a new website and give your Google account access to its GA4 property, it appears on your StatPilot dashboard at the next data refresh. You do not add it by hand.
 

@@ -93,7 +93,7 @@ const plans = [
       'No subscription, ever',
       `${REFUND_DAYS}-day refund, no questions`,
     ],
-    cta: 'Start free, upgrade inside',
+    cta: 'Start free, upgrade in the app',
     highlighted: true,
   },
 ]
