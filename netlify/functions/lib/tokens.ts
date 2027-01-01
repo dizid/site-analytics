@@ -4,6 +4,7 @@
  */
 
 import { getStore } from '@netlify/blobs'
+import { isSealed, seal, unseal } from './token-crypto.js'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -49,7 +50,7 @@ function getUserTokenStore() {
 /** Persists all token data for a user, keyed by their Google sub (user ID). */
 export async function storeUserTokens(userId: string, data: StoredTokens): Promise<void> {
   const store = getUserTokenStore()
-  await store.setJSON(userId, data)
+  await store.setJSON(userId, seal(data, userId))
 }
 
 /**
@@ -67,7 +68,34 @@ async function readUserTokens(userId: string): Promise<{ tokens: StoredTokens; e
     throw new TokenRefreshUnavailableError('Token store unavailable')
   }
   if (!entry || !entry.data) return null
-  return { tokens: entry.data as StoredTokens, etag: entry.etag }
+  // Records written before encryption (T-1201) are plain: encrypt them on first read
+  if (!isSealed(entry.data)) {
+    const tokens = entry.data as StoredTokens
+    return { tokens, etag: await sealPlainRecord(userId, tokens, entry.etag) }
+  }
+  try {
+    return { tokens: unseal<StoredTokens>(entry.data, userId), etag: entry.etag }
+  } catch (err) {
+    // Unreadable (e.g. JWT_SECRET changed): same as no tokens, so sign in again
+    console.error('Stored tokens could not be decrypted:', err instanceof Error ? err.message : 'unknown error')
+    return null
+  }
+}
+
+/**
+ * Rewrites a plain record encrypted, only if it hasn't changed since it was
+ * read. Returns the version to use for the next write. Best effort: a failure
+ * leaves the record as it was.
+ */
+async function sealPlainRecord(userId: string, tokens: StoredTokens, etag?: string): Promise<string | undefined> {
+  if (!etag) return etag
+  try {
+    const written = await getUserTokenStore().setJSON(userId, seal(tokens, userId), { onlyIfMatch: etag })
+    return (written?.modified && written.etag) || etag
+  } catch (err) {
+    console.error('Encrypting stored tokens failed:', err)
+    return etag
+  }
 }
 
 /** Retrieves stored tokens for a user. Returns null if none are stored. */
@@ -239,9 +267,9 @@ export async function getValidAccessToken(
   try {
     const store = getUserTokenStore()
     if (entry.etag) {
-      await store.setJSON(userId, updated, { onlyIfMatch: entry.etag })
+      await store.setJSON(userId, seal(updated, userId), { onlyIfMatch: entry.etag })
     } else {
-      await store.setJSON(userId, updated)
+      await store.setJSON(userId, seal(updated, userId))
     }
   } catch (err) {
     console.error('Saving the refreshed access token failed:', err)

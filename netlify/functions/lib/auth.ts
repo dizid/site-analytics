@@ -8,9 +8,19 @@ import 'dotenv/config'
 
 import { verifySessionJwt, type JwtPayload } from './jwt.js'
 
+// Netlify adds the netlify.toml headers to static files only, never to function
+// responses, so the functions set them here
+export const SECURITY_HEADERS: Record<string, string> = {
+  'Cache-Control': 'no-store', // personal analytics data: never cached
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+}
+
 // Response headers — no CORS needed (same-origin on Netlify)
 export const JSON_HEADERS: Record<string, string> = {
   'Content-Type': 'application/json',
+  ...SECURITY_HEADERS,
 }
 
 // ---------------------------------------------------------------------------

@@ -28,7 +28,14 @@ function seed(k: string, v: unknown) {
   blobs.set(k, v); etags.set(k, `v${++version}`)
 }
 
-import { getValidAccessToken, TokenRefreshUnavailableError } from '../netlify/functions/lib/tokens'
+import { getUserTokens, getValidAccessToken, TokenRefreshUnavailableError } from '../netlify/functions/lib/tokens'
+import { unseal, type SealedRecord } from '../netlify/functions/lib/token-crypto'
+
+/** The stored record, decrypted (writes by the app are encrypted). */
+function opened(k: string) {
+  return unseal<{ accessToken: string }>(blobs.get(k) as SealedRecord, k)
+}
+process.env.JWT_SECRET = 'test-secret-test-secret-test-secret'
 
 const expired = { refreshToken: 'r1', accessToken: 'old', accessTokenExpiresAt: 0 }
 
@@ -51,7 +58,7 @@ describe('getValidAccessToken', () => {
     seed('u1', { ...expired })
     googleAnswers(200, { access_token: 'new', expires_in: 3600, token_type: 'Bearer' })
     await expect(getValidAccessToken('u1')).resolves.toBe('new')
-    expect((blobs.get('u1') as { accessToken: string }).accessToken).toBe('new')
+    expect(opened('u1').accessToken).toBe('new')
   })
 
   it('keeps the stored tokens when Google has a temporary problem (5xx), and says so', async () => {
@@ -83,7 +90,7 @@ describe('getValidAccessToken', () => {
       return new Response(JSON.stringify({ error: 'invalid_grant' }), { status: 400 })
     }))
     await expect(getValidAccessToken('u1')).rejects.toThrow()
-    expect((blobs.get('u1') as { refreshToken: string }).refreshToken).toBe('r2')
+    expect((await getUserTokens('u1'))?.refreshToken).toBe('r2')
   })
 
   it('does not bring tokens back when the user signs out during a refresh', async () => {
@@ -118,7 +125,7 @@ describe('getValidAccessToken', () => {
     seed('u1', { refreshToken: 'r1', accessToken: 'refused', accessTokenExpiresAt: Date.now() + 3_000_000 })
     googleAnswers(200, { access_token: 'new', expires_in: 3600, token_type: 'Bearer' })
     await expect(getValidAccessToken('u1', { rejectedToken: 'refused' })).resolves.toBe('new')
-    expect((blobs.get('u1') as { accessToken: string }).accessToken).toBe('new')
+    expect(opened('u1').accessToken).toBe('new')
   })
 
   it('deletes the tokens when the refused token belongs to a revoked grant', async () => {
