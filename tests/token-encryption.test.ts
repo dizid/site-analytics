@@ -27,8 +27,10 @@ describe('Google tokens at rest', () => {
     await expect(getUserTokens('u1')).resolves.toEqual(tokens)
   })
 
-  it('stored before encryption still work', async () => {
+  it('stored before encryption still work, and are encrypted on first read', async () => {
     blobs.set('u1', tokens)
+    await expect(getUserTokens('u1')).resolves.toEqual(tokens)
+    expect(JSON.stringify(blobs.get('u1'))).not.toContain('refresh-secret')
     await expect(getUserTokens('u1')).resolves.toEqual(tokens)
   })
 
