@@ -91,7 +91,7 @@ async function sealPlainRecord(userId: string, tokens: StoredTokens, etag?: stri
   if (!etag) return etag
   try {
     const written = await getUserTokenStore().setJSON(userId, seal(tokens, userId), { onlyIfMatch: etag })
-    return written?.etag ?? etag
+    return (written?.modified && written.etag) || etag
   } catch (err) {
     console.error('Encrypting stored tokens failed:', err)
     return etag

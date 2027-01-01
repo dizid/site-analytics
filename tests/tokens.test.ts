@@ -28,7 +28,7 @@ function seed(k: string, v: unknown) {
   blobs.set(k, v); etags.set(k, `v${++version}`)
 }
 
-import { getValidAccessToken, TokenRefreshUnavailableError } from '../netlify/functions/lib/tokens'
+import { getUserTokens, getValidAccessToken, TokenRefreshUnavailableError } from '../netlify/functions/lib/tokens'
 import { unseal, type SealedRecord } from '../netlify/functions/lib/token-crypto'
 
 /** The stored record, decrypted (writes by the app are encrypted). */
@@ -90,7 +90,7 @@ describe('getValidAccessToken', () => {
       return new Response(JSON.stringify({ error: 'invalid_grant' }), { status: 400 })
     }))
     await expect(getValidAccessToken('u1')).rejects.toThrow()
-    expect((blobs.get('u1') as { refreshToken: string }).refreshToken).toBe('r2')
+    expect((await getUserTokens('u1'))?.refreshToken).toBe('r2')
   })
 
   it('does not bring tokens back when the user signs out during a refresh', async () => {
