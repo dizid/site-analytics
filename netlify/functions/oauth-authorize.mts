@@ -11,6 +11,7 @@ import type { Context } from '@netlify/functions'
 import { randomBytes } from 'node:crypto'
 // Load .env for local dev — no-op when env vars are set in production (Netlify dashboard)
 import 'dotenv/config'
+import { SECURITY_HEADERS } from './lib/auth.js'
 
 // GET /api/oauth/authorize — no body, no auth required (public entry point)
 export default async (request: Request, _context: Context): Promise<Response> => {
@@ -80,7 +81,7 @@ window.location.href="${redirectUrl}";
     headers: {
       'Content-Type':  'text/html; charset=utf-8',
       'Set-Cookie':    cookieParts.join('; '),
-      'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
     },
   })
 }

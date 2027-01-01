@@ -14,7 +14,7 @@
 import type { Context } from '@netlify/functions'
 import { exchangeCodeForTokens, storeUserTokens } from './lib/tokens.js'
 import { mintSessionJwt } from './lib/jwt.js'
-import { checkAllowedEmail, isVerifiedEmail } from './lib/auth.js'
+import { SECURITY_HEADERS, checkAllowedEmail, isVerifiedEmail } from './lib/auth.js'
 
 // ---------------------------------------------------------------------------
 // Cookie parsing helper
@@ -95,7 +95,7 @@ window.location.href="${url}";
     headers: {
       'Content-Type':  'text/html; charset=utf-8',
       'Set-Cookie':    clearCookie,
-      'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
     },
   })
 }

@@ -4,6 +4,7 @@
  */
 
 import { getStore } from '@netlify/blobs'
+import { isSealed, seal, unseal } from './token-crypto.js'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -49,7 +50,7 @@ function getUserTokenStore() {
 /** Persists all token data for a user, keyed by their Google sub (user ID). */
 export async function storeUserTokens(userId: string, data: StoredTokens): Promise<void> {
   const store = getUserTokenStore()
-  await store.setJSON(userId, data)
+  await store.setJSON(userId, seal(data, userId))
 }
 
 /**
@@ -67,7 +68,16 @@ async function readUserTokens(userId: string): Promise<{ tokens: StoredTokens; e
     throw new TokenRefreshUnavailableError('Token store unavailable')
   }
   if (!entry || !entry.data) return null
-  return { tokens: entry.data as StoredTokens, etag: entry.etag }
+  // Records written before encryption (T-1201) are plain; the next refresh or
+  // sign-in writes them back encrypted
+  if (!isSealed(entry.data)) return { tokens: entry.data as StoredTokens, etag: entry.etag }
+  try {
+    return { tokens: unseal<StoredTokens>(entry.data, userId), etag: entry.etag }
+  } catch (err) {
+    // Unreadable (e.g. JWT_SECRET changed): same as no tokens, so sign in again
+    console.error('Stored tokens could not be decrypted:', err instanceof Error ? err.message : 'unknown error')
+    return null
+  }
 }
 
 /** Retrieves stored tokens for a user. Returns null if none are stored. */
@@ -239,9 +249,9 @@ export async function getValidAccessToken(
   try {
     const store = getUserTokenStore()
     if (entry.etag) {
-      await store.setJSON(userId, updated, { onlyIfMatch: entry.etag })
+      await store.setJSON(userId, seal(updated, userId), { onlyIfMatch: entry.etag })
     } else {
-      await store.setJSON(userId, updated)
+      await store.setJSON(userId, seal(updated, userId))
     }
   } catch (err) {
     console.error('Saving the refreshed access token failed:', err)
