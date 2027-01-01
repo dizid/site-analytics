@@ -133,7 +133,9 @@ Unset token/account ID → dashboard is exactly GA4-only, plus a one-line hint f
 - Composables use module-level singletons (state declared outside the exported function)
 - GA4 endDate is always `"yesterday"` (today's data is partial)
 - JWT signed with HS256, 24h expiry
-- Google tokens stored server-side in Netlify Blobs (keyed by Google user ID)
+- Google tokens stored server-side in Netlify Blobs (keyed by Google user ID), encrypted with AES-256-GCM under a key derived from JWT_SECRET (`lib/token-crypto.ts`, T-1201); changing JWT_SECRET means everyone signs in again
+- CSP is enforced (netlify.toml); after changing an inline script run `node scripts/csp-hash.mjs`
+- netlify.toml headers don't reach function responses: functions use `SECURITY_HEADERS` / `JSON_HEADERS` from `lib/auth.ts`
 - CSRF protection via httpOnly state cookie during OAuth flow
 
 ## Auth Flow
